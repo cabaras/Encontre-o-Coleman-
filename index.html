@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encontre o Coleman!</title>
+    <link rel="stylesheet" href="https://pyscript.net/latest/pyscript.css" />
+    <script defer src="https://pyscript.net/latest/pyscript.js"></script>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #000;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden; /* Evita barras de rolagem desnecessárias */
+        }
+        #main-menu, #game-screen {
+            text-align: center;
+        }
+        #title {
+            font-size: 3em;
+            color: gold;
+            margin-bottom: 50px;
+        }
+        #play-button {
+            background-color: green;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.5em;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: background-color 0.3s ease;
+        }
+        #play-button:hover {
+            background-color: darkgreen;
+        }
+        #status-message {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            min-height: 40px; /* Para evitar saltos no layout */
+        }
+        #cups-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        .cup-wrapper {
+            position: relative;
+            width: 100px; /* Largura da imagem do copo */
+            height: 150px; /* Altura da imagem do copo */
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: transparent; /* Certifica que o fundo é transparente */
+            border: none;
+            padding: 0;
+        }
+        .cup-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+        .cup-wrapper:hover .cup-image:not(.disabled) {
+            transform: scale(1.05);
+        }
+        .coleman-hidden {
+            display: none;
+        }
+        .coleman-visible {
+            position: absolute;
+            width: 80%; /* Tamanho do Coleman dentro do copo */
+            height: 80%;
+            object-fit: contain;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1; /* Para ficar abaixo do copo inicialmente */
+        }
+        /* Classe para desabilitar o hover e clique */
+        .cup-wrapper.disabled, .cup-wrapper.disabled .cup-image {
+            cursor: default !important;
+            transform: none !important;
+        }
+
+        /* Loading PyScript */
+        #pyscript-loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2em;
+            z-index: 9999;
+        }
+    </style>
+</head>
+<body>
+    <div id="pyscript-loading" class="show">
+        Carregando o jogo...
+    </div>
+
+    <div id="main-menu">
+        <h1 id="title">ENCONTRE O COLEMAN!</h1>
+        <button id="play-button">JOGAR</button>
+    </div>
+
+    <div id="game-screen" style="display: none;">
+        <p id="status-message"></p>
+        <div id="cups-container">
+            </div>
+    </div>
+
+    <py-script src="main.py"></py-script>
+
+    <py-config>
+        packages = ["numpy"] # Se precisar de numpy para algo, senão pode remover
+    </py-config>
+</body>
+</html>
